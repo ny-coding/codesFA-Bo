@@ -1,98 +1,124 @@
-/* STRUCTURE DES MESSAGES */
-.post_row {position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto;background:var(--neutral);border-bottom:1px solid var(--neutralDark);overflow:visible;}
-.post_main {grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:0;}
+/* THÈME SOMBRE — POINTE TEXTURÉE AVEC DÉGRADÉ ANTHRACITE */
+[data-color-scheme="dark"] .post_avatar {background:none;}
+[data-color-scheme="dark"] .avatar-arch .arch-fill {fill:transparent;stroke:none;}
+[data-color-scheme="dark"] .post_avatar::before {content:"";position:absolute;top:0;left:0;width:200px;height:165px;background-image:linear-gradient(to bottom,var(--neutralDarker) 0%,transparent 65%),var(--bodytexture);background-position:center;background-size:100% 100%,unset;background-repeat:no-repeat,repeat;clip-path:path("M2 60 C35 55 85 38 100 8 C115 38 165 55 198 60 V165 H2 Z");mask-image:linear-gradient(to bottom,#000 0px,#000 60px,rgba(0,0,0,.45) 100px,transparent 145px);opacity:1;pointer-events:none;z-index:2;}
+[data-color-scheme="dark"] .post_avatar::after {content:none;}
+[data-color-scheme="dark"] .avatar-bottom-ornament::before {content:"";position:absolute;top:19px;left:21px;width:158px;height:25px;background-image:var(--bodytexture);background-position:center;background-size:unset;background-repeat:repeat;clip-path:polygon(0 0,100% 0,100% 44%,66% 44%,50% 100%,34% 44%,0 44%);pointer-events:none;z-index:1;}
 
-/* BANDEAU IDENTITÉ À DROITE */
-.post_identity {position:relative;display:flex;align-items:center;flex:none;min-width:0;margin:15px 0 0 -6px;padding:12px 22px;background:var(--neutralDark);border:1px solid var(--neutralDarker);border-bottom:2px solid var(--accentClr);border-radius:5px;box-shadow:0 5px 8px rgba(0,0,0,.12);z-index:2;}
-.post_identity_infos {display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-width:0;}
-.post_identity .post_pseudo {display:block;position:relative;margin:0;padding:0;background:transparent;font-family:var(--fontspecial);font-size:38px;font-weight:normal;line-height:1.1;color:var(--accentClr);}
+/* FLEUR AU CENTRE DE L'OGIVE */
+.avatar-tip-symbol {position:absolute;top:35px;left:50%;transform:translateX(-50%);z-index:5;color:var(--accentClr);font-size:18px;line-height:1;text-shadow:0 0 3px var(--neutral);pointer-events:none;}
+
+/* FERRONNERIE INFÉRIEURE */
+.avatar-bottom-ornament {position:absolute;bottom:-36px;left:0;width:200px;height:55px;pointer-events:none;z-index:4;}
+.avatar-bottom-ornament svg {position:relative;display:block;width:200px;height:55px;overflow:visible;z-index:2;}
+.avatar-bottom-ornament path {fill:none;stroke:var(--accentClr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+
+/* TEXTURE DANS LA POINTE INFÉRIEURE */
+/* TEXTURE DU FRONTON INFÉRIEUR */
+.avatar-bottom-ornament::before {content:"";position:absolute;top:19px;left:21px;width:158px;height:25px;background-image:var(--bodytexture2);background-position:center;background-size:unset;background-repeat:repeat;clip-path:polygon(0 0,100% 0,100% 44%,66% 44%,50% 100%,34% 44%,0 44%);pointer-events:none;z-index:1;}
+
+/* CONTOUR CENTRAL */
+.avatar-bottom-ornament .bottom-point {stroke:var(--accentClr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* AVATAR — OGIVE GOTHIQUE 200 × 380 */
+.post_avatar {position:relative;width:200px;height:380px;margin:-15px auto 20px;overflow:visible;z-index:4;}
+.post_avatar a {display:block;width:200px;height:320px;}
+.post_avatar img {position:absolute;bottom:0;left:0;z-index:1;display:block;width:200px;height:320px;object-fit:cover;object-position:center top;border:0;border-radius:0;clip-path:none;}
+
+/* FERRONNERIES LATÉRALES */
+.avatar-corner {position:absolute;top:15px;width:100px;height:100px;pointer-events:none;z-index:0;}
+.avatar-corner.left {left:10px;}
+.avatar-corner.right {right:10px;transform:scaleX(-1);}
+.avatar-corner svg {display:block;width:100%;height:100%;overflow:visible;}
+.avatar-corner .corner-line {fill:none;stroke:var(--accentClr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.avatar-corner .corner-rivet {fill:var(--accentClr);stroke:var(--neutral);stroke-width:.6;}
+
+/* ARCHE GOTHIQUE */
+.avatar-arch {position:absolute;inset:0;display:block;width:200px;height:380px;fill:none;pointer-events:none;z-index:3;}
+.avatar-arch .arch-fill {fill:var(--neutralDark);stroke:none;}
+.avatar-arch .arch-outer {fill:none;stroke:var(--accentClr);stroke-width:4;stroke-linejoin:round;}
+.avatar-arch .arch-inner {fill:none;stroke:var(--neutralDarker);stroke-width:1.5;stroke-opacity:.9;}
+
+/* TEXTURE + FONDU SUR LE HAUT DU PORTRAIT */
+.post_avatar::before {content:none;}
+.post_avatar::after {content:"";position:absolute;top:60px;left:0;width:200px;height:70px;background-image:linear-gradient(to bottom,var(--neutralDark),transparent),var(--bodytexture2);background-position:center;background-size:50% 50%,auto;background-repeat:no-repeat,repeat;mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);pointer-events:none;z-index:2;}
+
+/* CORPS DU RP — CONFORT DE LECTURE */
+.rp-content {box-sizing:border-box;width:100%;margin:0;padding:18px 22px;background:var(--neutral);border:1px solid var(--neutralDarker);border-radius:5px;color:var(--textColor);font-size:14px;line-height:1.7;text-align:left;overflow-wrap:break-word;}
+.rp-content p {margin:0 0 1em;}
+.rp-content p:last-child {margin-bottom:0;}
+.post_message {min-width:0;margin:12px 0 0;padding:0;border-radius:5px;}
+
+/* BLOC INFORMATIONS AVEC TEXTURE */
+.post_userinfo {position:relative;display:flex;flex-direction:column;gap:4px;height:400px;min-height:0;padding:10px 10px 14px;background-image:var(--bodytexture2);background-position:center;background-size:unset;background-repeat:repeat;background-attachment:fixed;border:1px solid var(--neutralDarker);border-radius:5px;box-sizing:border-box;overflow:auto;}
+.post_userinfo::before {content:none;}
+
+/* CHAMPS DE PROFIL */
+.post_userinfo .field_label {font-size:11px;font-style:italic;line-height:1.3;color:var(--textColor);opacity:.75;}
+.post_userinfo .field_content {font-size:12px;font-weight:600;line-height:1.4;color:var(--textColor);}
+.post_userinfo .field_separator {display:none;}
+
+/* GIF ET IMAGES DES CHAMPS */
+.post_userinfo .field_content img {display:block;max-width:100%;height:auto;object-fit:cover;border:1px solid var(--accentClrDark);border-radius:20px 5px 20px 5px;box-sizing:border-box;}
+
+/* FRISE DÉCORATIVE INFÉRIEURE */
+.post_userinfo::after {content:"❈";position:relative;display:block;flex:none;width:100%;margin-top:auto;padding-top:12px;text-align:center;font-size:16px;line-height:20px;color:var(--accentClr);background:linear-gradient(var(--accentClr),var(--accentClr)) left 22px/35% 1px no-repeat,linear-gradient(var(--accentClr),var(--accentClr)) right 22px/35% 1px no-repeat;}
+
+/* CONTACTS ET MESSAGERIE PRIVÉE */
+.post_profile .post_contact {display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;background:var(--accentClr);border:1px solid var(--neutralDark);border-radius:5px;color:var(--neutral);}
+.post_profile .post_contact a {color:inherit;}
+
+/* STRUCTURE DES MESSAGES */
+.post_row {position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto;background:var(--neutral);overflow:visible;}
+.post_row + .post_row {margin-top:20px;}
+
+/* COLONNE DROITE */
+.post_main {grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:5px 18px 25px;gap:0px;}
+
+/* BANDEAU IDENTITÉ COMPACT À DROITE */
+.post_identity {position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;min-width:0;margin:0;padding:10px 15px;background:linear-gradient(90deg,var(--neutralDarker),var(--neutralDark) 70%);border-radius:5px 5px 0 0;box-shadow:none;}
+.post_identity_infos {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;flex:1;min-width:0;}
+.post_identity .post_pseudo {display:block;position:relative;margin:0;padding:0;background:transparent;font-family:var(--fontspecial);font-size:38px;font-weight:normal;line-height:1.05;color:var(--accentClr);}
 .post_identity .post_pseudo a {font:inherit;color:inherit;}
 .post_identity .post_pseudo::before,.post_identity .post_pseudo::after {content:none;}
 
-
-/* RANG ET PRÉSENCE EN LIGNE */
-.post_identity .post_rank {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0;padding:0;background:transparent;border:0;font-size:12px;line-height:1.3;color:var(--textColor);}
+/* RANG ET PRÉSENCE */
+.post_identity .post_rank {display:flex;align-items:center;flex-wrap:wrap;column-gap:5px;row-gap:2px;margin:0;padding:0;background:transparent;border:0;font-size:12px;line-height:1.3;color:var(--textColor);}
 .post_identity .post_presence {display:none;}
 .post_identity .post_presence.online {display:inline-flex;align-items:center;margin:0;padding:0;background:none;border:0;border-radius:0;color:var(--accentClr);font-weight:500;}
-.post_identity .presence_sep {display:inline-block;margin:0 7px;color:var(--accentClr);font-size:12px;}
+.post_identity .presence_sep {display:inline-block;margin:0 6px;color:var(--accentClr);font-size:12px;}
 .post_identity .post_rank_text {display:inline;}
-.post_identity .post_rank_image {display:inline-flex;align-items:center;}
-.post_identity .post_rank_image img {display:block;width:auto;height:auto;max-width:180px;max-height:28px;object-fit:contain;}
+.post_identity .post_rank_image {display:flex;flex:0 0 auto;align-items:center;justify-content:center;}
+.post_identity .post_rank_image:empty {display:none;}
+.post_identity .post_rank_image img {display:block;width:auto;height:auto;max-width:60px;max-height:54px;object-fit:contain;}
 
-/* COLONNE PROFIL */
-.post_profile {position:relative;grid-column:1;grid-row:1;align-self:stretch;min-width:0;padding:0 20px 10px;border-right:1px solid var(--neutralDark);z-index:3;}
+/* BARRE SUJET ET ACTIONS PLEINE LARGEUR */
+.post_subjectbar {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px;padding:2px 10px;background:var(--accentClr);color:var(--neutral);border-radius:0 0 5px 5px;}
 
-/* AVATAR GOTHIQUE ÉLANCÉ */
-.post_avatar {position:relative;width:200px;height:355px;margin:-25px auto 0;overflow:visible;z-index:4;}
-.post_avatar img {position:relative;z-index:1;display:block;width:200px;height:355px;object-fit:cover;object-position:center;border:0;border-radius:0;clip-path:path("M100 8 C145 30 198 74 198 128 V353 H2 V128 C2 74 55 30 100 8 Z");}
-.avatar-arch {position:absolute;inset:0;display:block;width:200px;height:355px;fill:none;stroke:var(--accentClr);stroke-linejoin:miter;stroke-miterlimit:10;pointer-events:none;z-index:2;}
-.avatar-arch path:first-child {stroke-width:4;}
-.avatar-arch path:last-child {stroke:var(--neutralDarker);stroke-width:0.8;stroke-opacity:.5}
+/* INFORMATIONS DU MESSAGE À GAUCHE */
+.post_subjectbar_left {display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;font-size:11px;line-height:1.25;}
+.post_subjectbar_left .subject_anchor {color:inherit;text-decoration:none;font-weight:700;}
+.post_subjectbar_left .subject_title {color:inherit;font-weight:700;}
+.post_subjectbar_left .subject_date {opacity:.85;}
 
-/* ANGLES GOTHIQUES — MOULURE ET ORNEMENTS 
-.avatar-corner {position:absolute;top:10px;width:92px;height:92px;pointer-events:none;z-index:0;}
-.avatar-corner.left {left:4px;}
-.avatar-corner.right {right:4px;transform:scaleX(-1);}
-.avatar-corner svg {display:block;width:100%;height:100%;overflow:visible;}
-.avatar-corner .corner-line {fill:none;stroke:var(--accentClr);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.avatar-corner .corner-symbol {fill:var(--accentClr);font-size:15px;text-anchor:middle;dominant-baseline:middle;}*/
-
-/* ANGLES GOTHIQUES À DÉCROCHÉ */
-.post_avatar::before,.post_avatar::after {content:none;}
-.avatar-corner {position:absolute;top:30px;width:100px;height:100px;pointer-events:none;z-index:0;}
-.avatar-corner.left {left:4px;}
-.avatar-corner.right {right:4px;transform:scaleX(-1);}
-.avatar-corner svg {display:block;width:100%;height:100%;overflow:visible;}
-.avatar-corner .corner-line {fill:none;stroke:var(--accentClr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.avatar-corner .corner-symbol {fill:var(--accentClr);font-size:15px;text-anchor:middle;dominant-baseline:middle;}
-
-/* INFORMATIONS ET IMAGES DU PROFIL */
-.field_content img {border-radius:25px 5px 25px 5px;border:2px solid var(--accentClrDark);}
-
-/* CORPS DU MESSAGE RP */
-.post_message {flex:1;min-width:0;margin:0;padding:12px 18px 25px;}
-
-/* EN-TÊTE DU CORPS RP */
-.rp-heading {display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:8px;margin-bottom:8px;}
-.rp-heading-info {grid-column:2;text-align:center;min-width:0;}
-.post_rp_title {font-family:'Roboto',sans-serif;font-size:16px;font-weight:700;line-height:normal;letter-spacing:0;color:var(--accentClr);}
-.post_rp_title a {font:inherit;color:inherit;text-decoration:none;}
-.post_rp_title a:hover {opacity:.7;}
-.rp-heading-meta {font-size:12px;line-height:1.3;color:var(--textColor);}
-.rp-heading-meta a {color:var(--accentClr);font-weight:600;}
-
-/* BARRE D'ACTIONS RP */
-.rp-actions {display:flex;justify-content:center;align-items:center;min-height:25px;margin-bottom:20px;background:var(--accentClr);color:var(--neutral);}
-.rp-actions ul.profile-icons {flex-grow:0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0;margin:0;padding:2px 6px;list-style:none;}
-.rp-actions .profile-icons li {padding:0 6px;border-radius:0;}
-.rp-actions .profile-icons li + li::before {content:"❈";margin-right:12px;color:inherit;opacity:.65;}
-.rp-actions .profile-icons a {font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:inherit;}
-.rp-actions .profile-icons li:hover {background:transparent;opacity:.75;}
-.rp-actions .profile-icons li:has(a[href=""]) {display:none;}
+/* ACTIONS À DROITE */
+.post_subjectbar_right {display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto;}
+.post_subjectbar_right ul.profile-icons {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:0;flex-grow:0;margin:0;padding:0;list-style:none;}
+.post_subjectbar_right .profile-icons li {display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:0 5px;border-radius:0;}
+.post_subjectbar_right .profile-icons li + li::before {content:"❈";display:inline-flex;align-items:center;margin-right:10px;color:inherit;opacity:.65;font-size:11px;line-height:1;}
+.post_subjectbar_right .profile-icons a {display:inline-flex;align-items:center;min-height:22px;font-size:11px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:inherit;}
+.post_subjectbar_right .profile-icons li:hover {background:transparent;opacity:.75;}
+.post_subjectbar_right .profile-icons li:has(a[href=""]) {display:none;}
 
 /* BOUTON J'AIME */
-.rp-heading-like {grid-column:3;grid-row:1;justify-self:end;align-self:center;}
-.rp-heading-like .like_button {float:none;flex-grow:0;margin:0;padding:0;background:transparent;border:0;}
-.rp-heading-like .rep-button {display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 9px;background:transparent;border:1px solid var(--accentClr);border-radius:3px;color:var(--accentClr);font-size:11px;cursor:pointer;transition:.2s;}
-.rp-heading-like .rep-button:hover {background:var(--accentClr);color:var(--neutral);}
-.rp-heading-like .like_text {font-size:20px;font-weight:400;line-height:1;}
-.rp-heading-like .rep-nb {margin-left:4px;padding:0 3px;border-radius:3px;}
+.post_subjectbar_right .like_button {display:flex;align-items:center;justify-content:center;flex:0 0 auto;float:none;margin:0;padding:0;}
+.post_subjectbar_right .rep-button {display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:22px;margin:0;padding:0 5px !important;background:transparent;border:0;border-radius:0;color:inherit;font-size:11px;line-height:1;cursor:pointer;}
+.post_subjectbar_right .rep-button:hover {opacity:.7;}
+.post_subjectbar_right .like_text {display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:400;line-height:1;}
+.post_subjectbar_right .rep-nb {margin-left:3px;}
 
-/* ADAPTATION PETITS ÉCRANS */
-@media (max-width:750px) {
-.post_row {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;}
-.post_main {grid-column:1;grid-row:2;min-width:0;}
-.post_identity {margin:10px 12px 0;padding:10px 15px;}
-.post_identity .post_pseudo {font-size:32px;}
-.post_profile {grid-column:1;grid-row:1;justify-self:center;align-self:start;border-right:0;padding:15px;}
-.post_avatar {margin:0 auto;}
-.post_message {margin:0;padding:10px 15px 25px;}
-.rp-heading {grid-template-columns:minmax(0,1fr) auto;}
-.rp-heading-info {grid-column:1;grid-row:1;}
-.rp-heading-like {grid-column:2;grid-row:1;justify-self:end;margin-top:0;}
-.rp-actions .profile-icons li {padding:2px 4px;}
-}
-
+/* COLONNE PROFIL */
+.post_profile {position:relative;grid-column:1;grid-row:1;align-self:stretch;min-width:0;padding:10px 20px;z-index:3;}
 
 /*Crédit BlankTheme*/
 /*POLICE PERSONNALISÉE*/
@@ -180,7 +206,6 @@ body{background:var(--bodytexture);font-family:var(--font);font-size:var(--norma
 ::-webkit-scrollbar-track { background: var(--neutralDark); }
 ::-webkit-scrollbar-thumb { background: var(--accentClr); border-radius: 5px; }
 ::-webkit-scrollbar-button {display: none;width: 0;height: 0;}
-* { scrollbar-color: var(--accentClr) var(--neutralDark); scrollbar-width: thin; }
 
 /* STRUCTURE PRINCIPALE ---*/
 .main_forum{width:1140px;/*largeur forum*/ margin:20px auto;padding:10px 20px 20px 20px;border-radius:5px;background:color-mix(in srgb,var(--neutral) 50%,transparent);}
@@ -286,7 +311,6 @@ html#sceditor_smilies,body#sce_smilies_body {background: transparent !important;
 
 /**PAGINATIONS**/
 
-.pagination {}
 
 /*lien unique vers les pages numérotées*/
 .pagination span a {font-size:var(--little-size);}
@@ -424,7 +448,6 @@ summary {cursor: pointer;}
 /**PAGE PRINCIPALE, INDEX**/
 
 /* PAGE D'ACCUEIL ---*/
-.introduction {}
 
 /*CATEGORIE*/
 
@@ -475,8 +498,7 @@ a.forumtitle::before{content:"❈  ";font-size:var(--large-size);padding-right:2
 #online_users{position:relative;isolation:isolate;text-align:justify;flex:1;border-radius:5px;padding:5px;overflow:auto}
 #online_users::before{content:"";position:absolute;inset:0;background:var(--onlineimg) center/cover;opacity:.4;z-index:-1}
 #online_users br,.qeel-stat br{display:none}
-#last_user{align-items:center}
-#last_user{font-size:var(--little-size);}
+#last_user{align-items:center;font-size:var(--little-size);}
 #lastuser_avatar img{width:187px;height:300px;object-fit:cover;object-position:center;border:2px solid var(--accentClr);border-radius:25px 5px 25px 5px;display:block}
 .qeel-middle{display:grid;grid-template-rows:20px 1fr 120px;grid-template-columns:1fr 150px;gap:8px}
 .groups{grid-row:1;grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -503,7 +525,7 @@ a.forumtitle::before{content:"❈  ";font-size:var(--large-size);padding-right:2
 /* chaîne de lien de navigation : catégorie > forum > sous-fo */
 .navigation_chain {font-size: 0;/*retire les :: de séparation */}
 .navigation_chain a{font-size:initial;/*rétablit la taille des liens*/margin-right:8px;}
-.navigation_chain a:before{content: "›";/*symbole ou texte modifiable*/font-size:var(--nomal-size);margin-right:3px;}
+.navigation_chain a:before{content: "›";/*symbole ou texte modifiable*/font-size:var(--normal-size);margin-right:3px;}
 
 /* BOUTONS DE MESSAGE : Répondre, Nouveau (réutilisé dans l'affichage d'un sujet (viewtopic_body) et les MP (privmsgs_body) */
 .buttons{background:var(--neutralDark);padding: 1px 8px;margin-right:5px;border-radius:5px;opacity:1;}
@@ -558,7 +580,6 @@ a.forumtitle::before{content:"❈  ";font-size:var(--large-size);padding-right:2
 .poster-more:hover .poster-more-list{display:block;position:absolute;top:29px;width:150px;background:var(--neutralDarker);padding:10px;border-radius:5px}
 
 /*SUJET*/
-.post_row{background:var(--neutral);display:grid;grid-template-rows:max-content auto;grid-template-columns:min-content 1fr;border-bottom:1px solid var(--neutralDark)}
 div.post_row:nth-of-type(2){border-radius:5px 5px 0 0}
 div.post_row:last-of-type{border-radius:0 0 5px 5px;border-bottom:none}
 .post_details{grid-column:1/span 2;padding:10px;display:flex;align-items:center;border-bottom:1px solid var(--neutralDark);width:100%}
@@ -595,7 +616,6 @@ a.fa-mention{cursor: pointer;}
 /* titre de la récompenses*/
 .award_tooltiptext_title{font-weight: 600;}
 .online:empty{display: none;}
-.post_message{padding: 25px;}
 
 /* REPONSE RAPIDE --- */
 /*supression de la mention "réponse rapide" */
@@ -620,7 +640,6 @@ a.fa-mention{cursor: pointer;}
 /*TEXTES, BALISES, ETC*/
 
 /*Lien-tag des utilisateurs*/
-.mentiontag {}
 /*BALISES DE MESSAGE : spoiler, code, quote.*/
 /*Balise code, spoiler et hide*/
 .codebox{display:block;width:90%;margin: 0 auto;position:relative;}
@@ -632,9 +651,7 @@ a.fa-mention{cursor: pointer;}
 #codeBox dt{height: 0;font-size: 0;}
 /*bouton "copier"*/
 .copyCode{font-size:12px;font-weight:normal;position:absolute;top:5px;right:13px;font-family:monospace;text-transform:uppercase;cursor:pointer;}
-div.cont_code{clear:right;}
 /*Spoiler*/
-.hidebox.spoiler{}
 /*spoiler fermé*/
 .spoiler_content{display:none;}
 /*spoiler ouvert*/
@@ -666,8 +683,6 @@ div.cont_code{clear:right;}
 .followBtn{background:var(--neutral);border: 1px solid var(--neutralDark);border-radius:5px;font-weight:600;margin:0;font-size:14px;}
 .followBtn::before{top:1px;position:relative;color:var(--accentClr);margin-right:5px;}
 /* Bouton édition d'un champ de profil */
-.ajax-profil_edit {cursor:pointer;position:absolute;top:0;left:0px;}
-/* Bouton édition d'un champ de profil */
 .ajax-profil_edit{cursor:pointer;position:absolute;top:0;left:-15px;}
 /* Bouton validation des modifications */
 .ajax-profil_valid{cursor:pointer;margin-left:4px;vertical-align:middle;}
@@ -684,28 +699,22 @@ div.cont_code{clear:right;}
 
 /*PROFILS SIMPLIFIÉS DES TAGS*/
 
-/* Supression de la flèche peu esthétique*/
-.tooltipster-arrow{}
-.tooltipster-default{}
+/* Suppression de la flèche des profils simplifiés */
+.tooltipster-arrow{display:none;}
 .preview_content{display:flex;}
 .preview_avatar img{object-fit:cover;object-position:center;width:70px;height:70px;border-radius:5px;margin-right:10px;}
 .preview_infos{width:100%;padding-top:3px;}
 .preview_pseudo,.preview_pseudo strong{font-size:var(--medium-size);}
 .preview_contacts{position:absolute;bottom:8px;right:10px;display:flex;align-items:center;}
 .preview_contacts a{margin-left:5px;}
-.tooltipster-arrow{display:none;}
 
 /*LISTE DES MEMBRES*/
 .userlist{display:grid;grid-template-columns:auto auto;grid-gap:10px;}
 .userlist_profil{display:grid;grid-template-columns: 95px auto;grid-gap:10px;padding:10px;background:var(--neutral);border-radius:5px;}
-.userlist_avatar{}
 .userlist_avatar img{width:75px;height:120px;object-fit:cover;object-position:center;}
-.userlist_details{}
 .userlist_pseudo{font-size:var(--medium-size);}
-.userlist_infos{}
-.userlist_contact{}
 
-/*MP/
+/* MP */
 
 /*LISTE DES MPs*/
 
@@ -755,7 +764,7 @@ div#tabs li:nth-child(5){display:none;}
 
 /*RECHERCHE DE MESSAGE*/
 /*Conteneur d'un message*/
-.post_search{display:grid;grid-template-columns:200px auto;order-radius:5px;margin: 10px 0;background:var(--neutral);}
+.post_search{display:grid;grid-template-columns:200px auto;border-radius:5px;margin: 10px 0;background:var(--neutral);}
 .post_search>div{padding:10px;}
 /*Colonne d'information du message*/
 .postsearch_infos {border-right:var(--border);font-size:var(--little-size);}
@@ -785,11 +794,6 @@ form[name="form_login"] .content{display:grid;justify-content:center;justify-ite
 .field_content{font-size:var(--little-size);}
 .field_content img{max-width:100%;height:auto;}
 .field_uneditable img{max-width:100%;height:auto;}
-.post_contact{display:flex;gap:5px;padding:5px;background:var(--neutralDark);border-radius:5px;}
-/*.post_avatar img,.field_content img{border-radius:25px 5px 25px 5px;border:2px solid var(--accentClrDark);}*/
-.post_rank,.post_userinfo{font-size:var(--little-size);border-radius:5px;padding:5px;color:var(--contrast);}
-.post_userinfo{height:400px;overflow:auto;background:var(--neutralDark);}
-.post_rank{background:var(--bodytexture2)}
 
 /*Balise tw-GeniusPanda*/
 tw{filter:blur(3px);transition:filter .3s;}
